@@ -1,0 +1,14 @@
+# The PANEL data server, declared here because `skills: none` (above, in
+# config.yaml) drops the user's plugins, and this was reached through one.
+# The engine sets both variables to empty when they are unset, so a task that
+# needs no lookup still runs; export the real values for one that does.
+name: panel
+transport: http
+url: https://example.org/mcp
+# The two tools a lookup needs. The server offers more (projects, saving,
+# running) that a checker has no use for: their descriptions cost tokens
+# on every request, and the door refuses them too.
+tools: [list_mcp_tools, call_mcp_tool]
+headers:
+  Authorization: ${PANEL_AUTHORIZATION}
+  X-PANEL-Session: ${PANEL_SESSION}

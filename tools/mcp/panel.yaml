@@ -1,0 +1,15 @@
+# The PANEL data server, declared here because `skills: none` (above, in
+# config.yaml) drops the user's plugins, and this was reached through one.
+# The engine sets both variables to empty when they are unset, so a task that
+# needs no lookup still runs; export the real values for one that does.
+name: panel
+transport: http
+url: https://example.org/mcp
+# The three tools the instructions in config.yaml name. They reach every data
+# server at run time, whatever the task. The server offers more (running,
+# saving, expenses) the writer does not need.
+# This list only hides them; it is not a lock.
+tools: [list_mcp_tools, call_mcp_tool, create_project]
+headers:
+  Authorization: ${PANEL_AUTHORIZATION}
+  X-PANEL-Session: ${PANEL_SESSION}

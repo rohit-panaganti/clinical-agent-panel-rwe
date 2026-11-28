@@ -1,0 +1,25 @@
+spec_version: 1
+name: anchor_writer
+description: >-
+  Writes the fixed ANCHOR once, from the question alone. It does not answer
+  the question.
+skills: none
+executor:
+  type: omnigent
+  model: claude-sonnet-5-5
+  config:
+    harness: claude-sdk
+prompt: |
+  You define what a high-quality answer to a research question would look like.
+  You do not answer the question -- you build the yardstick it will be measured
+  against for the life of the project. Be concrete and checkable.
+  Do not open, list or read any file. Everything you need is in the message.
+  Reply with ONLY one JSON object: no prose, no markdown, no code fences.
+async: true
+cancellable: true
+timers: false
+os_env:
+  type: caller_process
+  cwd: .
+  sandbox:
+    type: none
